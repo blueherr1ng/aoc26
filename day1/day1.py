@@ -15,7 +15,7 @@ with open("input.txt", "r") as f:
   #iterate
   size = len(clean)
   k = 3
-  sol = []
+  mostfreq = []
 
   for offset in range(size):
     i = size-offset
@@ -23,11 +23,28 @@ with open("input.txt", "r") as f:
 
     contents = freqmap[i]
     for num in contents:
-      sol.append(num)
+      mostfreq.append(num)
       k-=1
       if k == 0: break
     if k == 0: break
 
-  print(sol)
-  print(sol[0]*sol[1]*sol[2])
+  k = 3
+  leastfreq = []
+  for i in range(size):
+    if i not in freqmap: continue
+    contents = freqmap[i]
+    for num in contents:
+      leastfreq.append(num)
+      k-=1
+      if k == 0: break
+    if k == 0: break
+      
+
+  print("most frequent 3:")
+  print(mostfreq)
+  print(mostfreq[0]*mostfreq[1]*mostfreq[2])
+  print("least frequent 3:")
+  print(leastfreq)
+  print(leastfreq[0]*leastfreq[1]*leastfreq[2])
+
 
